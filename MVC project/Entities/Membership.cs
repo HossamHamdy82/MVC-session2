@@ -1,0 +1,20 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace MVC_project.Entities
+{
+    public class Membership : BaseEntity
+    {
+        public int MemberId { get; set; }
+        public Member Member { get; set; } = default!;
+        public int PlanId { get; set; }
+        public Plan Plan { get; set; } = default!;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        [NotMapped]
+        public string Status => DateTime.Now < EndDate ? "Active" : "Expired";
+        [NotMapped]
+        public bool IsActive => DateTime.Now < EndDate ? true : false;
+
+    }
+}
