@@ -12,6 +12,8 @@ namespace MVC_project.Entities
         public int Capacity { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
+        [NotMapped]
+        public string Status => StartTime > DateTime.Now ? "Upcoming" : EndTime > DateTime.Now ? "Ongoing" : "Completed";
     }
     
 }
