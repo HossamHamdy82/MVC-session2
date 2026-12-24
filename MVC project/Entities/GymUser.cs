@@ -13,7 +13,7 @@
         public string Name { get; set; } = default!;
         public string Email { get; set; } = default!;
         public string phoneNumber { get; set; } = default!;
-        public UserAddress Address { get; set; }
+        public UserAddress Address { get; set; } = default!;
     }
 }
 public enum Gender

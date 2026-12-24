@@ -6,7 +6,7 @@ namespace MVC_project.Configurations
 {
     public class GymUserConfig<T> : IEntityTypeConfiguration<T>  where T : GymUser
     {
-        public void Configure(EntityTypeBuilder<T> builder)
+        public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.Property(u => u.Name)
                 .IsRequired()

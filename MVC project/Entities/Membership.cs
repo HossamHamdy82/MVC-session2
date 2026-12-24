@@ -12,7 +12,7 @@ namespace MVC_project.Entities
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         [NotMapped]
-        public string Status => DateTime.Now < EndDate ? "Active" : "Expired";
+        public string Status => StartDate > DateTime.Now ? "Upcoming" : EndDate > DateTime.Now ? "Active" : "Expired";
         [NotMapped]
         public bool IsActive => DateTime.Now < EndDate ? true : false;
 

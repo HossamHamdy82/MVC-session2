@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace MVC_project.Entities
 {
-    public class AppDBContext : DbContext
+    public class AppDBContext : IdentityDbContext<ApplicationUser>
     {
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Member> Members { get; set; }
@@ -10,12 +11,14 @@ namespace MVC_project.Entities
         public DbSet<Plan> Plans { get; set; }
         public DbSet<Session> Sessions { get; set; }
 
-        override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=true;");
+
         }
-        override protected void OnModelCreating(ModelBuilder modelBuilder)
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDBContext).Assembly);
         }
     }

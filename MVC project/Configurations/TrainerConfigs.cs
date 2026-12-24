@@ -4,9 +4,9 @@ using MVC_project.Entities;
 
 namespace MVC_project.Configurations
 {
-    public class TrainerConfigs : GymUserConfig<Trainer>, IEntityTypeConfiguration<Trainer>
+    public class TrainerConfigs : GymUserConfig<Trainer>
     {
-        public void Configure(EntityTypeBuilder<Trainer> builder)
+        public override void Configure(EntityTypeBuilder<Trainer> builder)
         {
             base.Configure(builder);
 
